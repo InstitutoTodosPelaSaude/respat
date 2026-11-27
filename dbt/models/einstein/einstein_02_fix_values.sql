@@ -74,6 +74,10 @@ WITH source_data AS (
         WHEN 'TESTE MOLECULAR COVID-19, AMPLIFICACAO ISOTERMICA' THEN 'covid_pcr'
         WHEN 'TESTE RAPIDO-ANTIGENO COVID-19 (SARS COV-2)'       THEN 'covid_antigen'
         WHEN 'TX PCR COVID19'                                    THEN 'covid_pcr'
+	    WHEN 'COVID'                                    	     THEN 'covid_pcr'
+	    WHEN 'INFLUENZA A'                                    	 THEN 'flua_pcr'
+	    WHEN 'INFLUENZA B'                                    	 THEN 'flub_pcr'
+	    WHEN 'VIRUS SINCICIAL RESPIRATORIO'                      THEN 'vsr_pcr'
         ELSE 
             CASE 
                 WHEN exame ILIKE 'PAINEL MOLECULAR PATOGENOS RESPIRATORIOS%' THEN 'test_4'
