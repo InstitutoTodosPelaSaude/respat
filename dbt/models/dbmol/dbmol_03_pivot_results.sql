@@ -101,7 +101,8 @@ SELECT
                 'ADENO',
                 'ADENA',
                 'ADENM',
-                'DNADE'
+                'DNADE',
+                'ADENF'
             ], 
             'detalhe_exame', 
             'result', 
@@ -134,7 +135,8 @@ SELECT
     {{
         pivot_pathogen_results(
             [
-                'ENTERO'
+                'ENTERO',
+                'EV'
             ], 
             'detalhe_exame', 
             'result', 
@@ -154,11 +156,37 @@ SELECT
                 'PERTU',
                 'LEGIO',
                 'LEGPG','INTERP',
-                'LEGPN', 
+                'LEGPN',
+                'LEGPA',
+		        'LEGPM',
+		        'MYPNA',
+		        'MYPNE',
+		        'PNEUPC'
+ 
             ], 
             'detalhe_exame', 
             'result', 
             'BAC_test_result'
         )
+    }},
+    {{
+        pivot_pathogen_results(
+            [
+		        'CAXUM', --Caxumba
+		        'CMV', --Citomegalovirus
+		        'EB', --Epstein-Barr
+		        'ERITRO', --Eritrovirus
+		        'HS1', --Herpes Simplex 1
+		        'HS2', --Herpes Simplex 2
+		        'HV6', -- Herpesvírus Humano 6
+		        'HV7', --Herpesvírus Humano 7
+		        'PARE', --Parechovírus
+		        'VZ' --Varicela-Zóster
+            ],
+            'detalhe_exame',
+            'result',
+            'VIRUS_test_result'
+        )
     }}
+
 FROM source_data

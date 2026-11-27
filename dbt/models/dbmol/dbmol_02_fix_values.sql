@@ -40,39 +40,49 @@ source_data_fix_values AS (
             THEN NULL
             ELSE EXTRACT( YEAR FROM AGE(date_testing, data_nascimento) )::int
         END AS age,
-        CASE 
-            WHEN exame = 'ADENOVIRUS - ANTICORPOS IGG'                            THEN 'adeno_igg'
-            WHEN exame = 'ANTICORPOS IGM ANTI ADENOVIRUS'                         THEN 'adeno_igm'
-            WHEN exame = 'ADENOVIRUS'                                             THEN 'adeno_pcr'
-            WHEN exame = 'ANTICORPOS IGA ANTI ADENOVIRUS'                         THEN 'adeno_iga'
+CASE exame
+    -- Adenovírus
+    WHEN 'ADENOVIRUS - ANTICORPOS IGG'                  THEN 'adeno_igg'
+    WHEN 'ANTICORPOS IGM ANTI ADENOVIRUS'               THEN 'adeno_igm'
+    WHEN 'ANTICORPOS IGA ANTI ADENOVIRUS'               THEN 'adeno_iga'
+    WHEN 'ADENOVIRUS'                                   THEN 'adeno_pcr'
+    WHEN 'ADENOVIRUS - PESQUISA'                        THEN 'adeno_antigen'
 
-            WHEN exame = 'ANTICORPOS IGA ANTI MYCOPLASMA PNEUMONIAE'              THEN 'bac_iga'
-            WHEN exame = 'ANTICORPOS IGG ANTI LEGIONELLA PNEUMOPHILA'             THEN 'bac_igg'
-            WHEN exame = 'ANTIGENO DE STREPTOCOCCUS PNEUMONIAE'                   THEN 'bac_antigen'
-            WHEN exame = 'ANTIGENO LEGIONELLA PNEUMOPHILA'                        THEN 'bac_antigen'
-            WHEN exame = 'DETECCAO DE BORDETELLA PERTUSSIS E PARAPERTUSSIS'       THEN 'bac_pcr'
-            WHEN exame = 'DETECCAO DE LEGIONELLA PNEUMOPHILA'                     THEN 'bac_pcr'
-            WHEN exame = 'MYCOPLASMA PNEUMONIAE - ANTICORPOS IGG E IGM'           THEN 'bac_antibodies'
-            WHEN exame = 'MYCOPLASMA PNEUMONIAE - ANTICORPOS IGG'                 THEN 'bac_igg'
-            WHEN exame = 'MYCOPLASMA PNEUMONIAE - ANTICORPOS IGM'                 THEN 'bac_igm'
-            
-            WHEN exame = 'INFLUENZA A VIRUS ANTICORPOS IGG'                       THEN 'flua_igg'
-            WHEN exame = 'INFLUENZA A VIRUS ANTICORPOS IGM'                       THEN 'flua_igm'
-            WHEN exame = 'INFLUENZA B VIRUS ANTICORPOS IGG'                       THEN 'flub_igg'
-            WHEN exame = 'INFLUENZA B VIRUS ANTICORPOS IGM'                       THEN 'flub_igm'
-            WHEN exame = 'INFLUENZA A E B - DETECCAO POR PCR'                     THEN 'flu_pcr'
+    -- Bactérias
+    WHEN 'ANTICORPOS IGA ANTI MYCOPLASMA PNEUMONIAE'    THEN 'bac_iga'
+    WHEN 'ANTICORPOS IGA ANTI LEGIONELLA PNEUMOPHILA'   THEN 'bac_iga'   -- corrigido
+    WHEN 'ANTICORPOS IGG ANTI LEGIONELLA PNEUMOPHILA'   THEN 'bac_igg'
+    WHEN 'ANTICORPOS IGM ANTI LEGIONELLA PNEUMOPHILA'   THEN 'bac_igm'
+    WHEN 'MYCOPLASMA PNEUMONIAE - ANTICORPOS IGG'       THEN 'bac_igg'
+    WHEN 'MYCOPLASMA PNEUMONIAE - ANTICORPOS IGM'       THEN 'bac_igm'
+    WHEN 'MYCOPLASMA PNEUMONIAE - ANTICORPOS IGG E IGM' THEN 'bac_antibodies'
+    WHEN 'ANTIGENO DE STREPTOCOCCUS PNEUMONIAE'         THEN 'bac_antigen'
+    WHEN 'ANTIGENO LEGIONELLA PNEUMOPHILA'              THEN 'bac_antigen'
+    WHEN 'DETECCAO DE BORDETELLA PERTUSSIS E PARAPERTUSSIS' THEN 'bac_pcr'
+    WHEN 'DETECCAO DE LEGIONELLA PNEUMOPHILA'           THEN 'bac_pcr'
 
-            WHEN exame = 'PAINEL DE VIRUS RESPIRATORIO SARS-COV-2, VIRUS SINCICIAL, INFLUENZA A, INFLUENZA B' THEN 'test_4'
-            WHEN exame = 'PAINEL MOLECULAR PARA DETECCAO DE VIRUS'                                            THEN 'test_11'
-            WHEN exame = 'PAINEL RESPIRATORIO - PLUS (24 PATOGENOS INCLUINDO SARS COV-2)'                     THEN 'test_24'
+    -- Influenza
+    WHEN 'INFLUENZA A VIRUS ANTICORPOS IGG'             THEN 'flua_igg'
+    WHEN 'INFLUENZA A VIRUS ANTICORPOS IGM'             THEN 'flua_igm'
+    WHEN 'INFLUENZA B VIRUS ANTICORPOS IGG'             THEN 'flub_igg'
+    WHEN 'INFLUENZA B VIRUS ANTICORPOS IGM'             THEN 'flub_igm'
+    WHEN 'INFLUENZA A E B - DETECCAO POR PCR'           THEN 'flu_pcr'
 
-            WHEN exame = 'ANTICORPOS IGG ANTI VIRUS SINCICIAL RESPIRATORIO (VSR)'                             THEN 'vsr_igg'
-            WHEN exame = 'CORONAVIRUS 2019 - SARS-COV-2 IGG QUANTITATIVO'                                     THEN 'sc2_igg'
-            WHEN exame = 'TESTE DE NEUTRALIZACAO SARS-COV-2/COVID19, ANTICORPOS TOTAIS - SORO'                THEN 'covid_antibodies'
-            WHEN exame = 'CORONAVIRUS 2019 ANTICORPOS IGA (COVID19)'                                          THEN 'covid_iga'
-            
-            ELSE 'UNKNOWN'
-        END AS test_kit,
+    -- Painéis
+    WHEN 'PAINEL DE VIRUS RESPIRATORIO SARS-COV-2, VIRUS SINCICIAL, INFLUENZA A, INFLUENZA B' THEN 'test_4'
+    WHEN 'PAINEL MOLECULAR PARA DETECCAO DE VIRUS'      THEN 'test_11'
+    WHEN 'PAINEL RESPIRATORIO - PLUS (24 PATOGENOS INCLUINDO SARS COV-2)' THEN 'test_24'
+    -- Verificar se usa
+    -- WHEN 'PAINEL MOLECULAR PARA PNEUMONIAS E DETECCAO DE GENES RESISTENCIA' THEN 'painel_pneumo'
+
+    -- VSR e COVID
+    WHEN 'ANTICORPOS IGG ANTI VIRUS SINCICIAL RESPIRATORIO (VSR)' THEN 'vsr_igg'
+    WHEN 'CORONAVIRUS 2019 - SARS-COV-2 IGG QUANTITATIVO'         THEN 'sc2_igg'
+    WHEN 'CORONAVIRUS 2019 ANTICORPOS IGA (COVID19)'              THEN 'covid_iga'
+    WHEN 'TESTE DE NEUTRALIZACAO SARS-COV-2/COVID19, ANTICORPOS TOTAIS - SORO' THEN 'covid_antibodies'
+
+    ELSE 'UNKNOWN'
+END AS test_kit,
         codigo_exame,
         detalhe_exame,
         exame,
@@ -92,7 +102,7 @@ source_data_fix_values AS (
 
                 -- BACTERIA
                 -- 'MYPNA','MYPNE',
-                'LEGPG','LEGIO','LEGPN',
+                'LEGPG','LEGIO','LEGPN', 'LEGPM', 'MYPNE'
                 'BORPC','ANSP'
             ) 
             THEN
@@ -126,7 +136,7 @@ source_data_fix_values AS (
                     INDETERMINADO, NAO_RECONHECIDO
             ) }}
             
-            WHEN codigo_exame IN ('COVI19Q')
+            WHEN codigo_exame IN ('COVI19Q', 'COV19Q')
             THEN {{ map_result_values_to_negative_and_positive(
                     result_removido_termos_INFERIOR_SUPERIOR_A, 
                     30.0, 
@@ -162,6 +172,20 @@ source_data_fix_values AS (
                     10.0, 
                     NAO_RECONHECIDO
             ) }}
+            
+            WHEN codigo_exame IN ('LEGPM')
+ 	        THEN {{ map_result_values_to_negative_positive_and_undefined(
+        	   result_removido_termos_INFERIOR_SUPERIOR_A,
+        	   0.90, 1.10,
+        	   INDETERMINADO, NAO_RECONHECIDO
+	        ) }}
+
+            WHEN codigo_exame IN ('MYPNE')
+	        THEN {{ map_result_values_to_negative_and_positive(
+        	   result_removido_termos_INFERIOR_SUPERIOR_A,
+        	   10.0,
+        	  NAO_RECONHECIDO
+	        ) }}
 
             ELSE {{NAO_RECONHECIDO}}
         END AS result,
@@ -195,23 +219,42 @@ source_data_fix_values AS (
         'INFBM',
         'INFLUA',
         'INFLUB',
-        -- 'HRSVAB',
+        'HRSVAB',
         'SARS',
         'FLUAB', 
-        'BORPC', -- PARAPE e PERTUS
+        'BORPC', 
+        'PARAPE',
+        'PARE',
+        'PERTUS',
         'LEGIO', 
         'LEGPG', 
         'LEGPN', 
         'PRESP', 
         'DNADE',
         --'PVIROC', 
-        --'MYPNE', 
-        --'MYPNA', 
+        'MYPNE', 
+        'MYPNA', 
         'ANSP', 
         'ADENA',
-        'ADENM'
+        'ADENM',
+        'ADENF',
+        'CAXUM',
+        'CMV',
+        'COV19Q',
+        'EB',
+        'ERITRO',
+        'EV',
+        'HS1',
+        'HS2',
+        'HV6',
+        'HV7',
+        'LEGPA',
+        'LEGPM',
+        --'PNEUPC',
+        'VZ',
+
     )
-    AND detalhe_exame NOT IN ('MAT', 'MATERIAL', 'METODO', 'SOROTI', 'TITU', 'TIT', 'TITULO', 'LEGPG')
+    AND detalhe_exame NOT IN ('MAT', 'MATERIAL', 'METODO', 'SOROTI', 'TITU', 'TIT', 'TITULO', 'LEGPG', 'INTERP')
     AND detalhe_exame IS NOT NULL
     AND result NOT IN ('INCONCLUSIVO', 'INDETERMINADO')
 )
