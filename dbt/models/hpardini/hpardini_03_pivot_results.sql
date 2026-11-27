@@ -18,7 +18,7 @@ SELECT
     {{ 
         pivot_pathogen_results(
             [
-                ''
+                'INFLUENZA A'
             ], 
             'pathogen', 
             'result', 
@@ -28,7 +28,7 @@ SELECT
     {{ 
         pivot_pathogen_results(
             [
-                ''
+                'INFLUENZA B'
             ], 
             'pathogen', 
             'result', 
@@ -38,7 +38,7 @@ SELECT
     {{ 
         pivot_pathogen_results(
             [
-                ''
+                'RSV'
             ], 
             'pathogen', 
             'result', 

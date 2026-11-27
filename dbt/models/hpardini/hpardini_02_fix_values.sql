@@ -33,9 +33,15 @@ SELECT
     CASE
         WHEN pathogen = 'SARS-COV-2' AND detalhe_exame = 'PCR EM TEMPO REAL'
         THEN 'covid_pcr'
+	    WHEN pathogen = 'INFLUENZA A' AND detalhe_exame = 'PCR EM TEMPO REAL' 	         
+	    THEN 'flua_pcr'
+	    WHEN pathogen = 'INFLUENZA B' AND detalhe_exame = 'PCR EM TEMPO REAL'           
+	    THEN 'flub_pcr'
+	    WHEN pathogen = 'RSV' AND detalhe_exame = 'PCR EM TEMPO REAL'                               
+	    THEN 'vsr_pcr'
         ELSE 'UNKNOWN'
     END AS test_kit,
     file_name
 
 FROM source_data
-WHERE pathogen NOT IN ('DENV', 'CHIKV', 'INFLUENZA B', 'INFLUENZA A', 'RSV')
+WHERE pathogen NOT IN ('DENV', 'CHIKV')
